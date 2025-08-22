@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himanshu Kumar Pal | Electrical & Electronics Engineer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS (Animate on Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- Google Font & CSS Variables --- */
+        :root {
+            --primary-color: #00aaff; /* A vibrant blue */
+            --secondary-color: #00e6b8; /* A modern teal/mint */
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted-color: #a0a0a0;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Global Styles & Resets --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        /* --- Particles.js Background --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1; 
+        }
+
+
+        section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative; 
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Header & Navbar --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.4s ease;
+            padding: 15px 5%;
+        }
+
+        .header.scrolled {
+            background-color: rgba(18, 18, 18, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-color);
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: #fff;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            gap: 2rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #fff;
+        }
+
+        .hero-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted-color);
+        }
+
+        .typing-text {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .cursor {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            width: 3px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { background-color: transparent; }
+            50% { background-color: var(--secondary-color); }
+        }
+
+        .intro {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: #111;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 170, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: var(--surface-color);
+            color: var(--secondary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: #111;
+        }
+
+        .social-links a {
+            color: var(--text-muted-color);
+            font-size: 1.8rem;
+            margin-right: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .hero-image {
+            flex-basis: 40%;
+            max-width: 400px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 40px rgba(0, 170, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* --- Bento Grid Layout --- */
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .bento-item {
+            padding: 2rem;
+            border-radius: 24px;
+            background: rgba(30, 30, 30, 0.5);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bento-item::before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--primary-color), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.5s;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            filter: blur(50px);
+        }
+
+        .bento-item:hover::before {
+            opacity: 0.15;
+        }
+        
+        .bento-item.span-2 {
+            grid-column: span 2;
+        }
+        .bento-item.span-3 {
+            grid-column: span 3;
+        }
+        
+        /* --- About Section (Bento) --- */
+        .education-card h3, .interests-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .education-card ul {
+            margin-top: 1rem;
+            padding-left: 5px;
+        }
+        .education-card ul li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .education-card ul li .fa-star {
+            color: #ffc107;
+        }
+
+        .hobby-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hobby-pills span {
+            background: rgba(0, 170, 255, 0.1);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* --- Skills Section (Bento) --- */
+        #skills .bento-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        
+        #skills .bento-item {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        #skills .bento-item i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+        
+        #skills .bento-item h4 {
+            font-size: 1rem;
+            color: var(--text-color);
+            margin: 0;
+        }
+        
+        #skills .bento-item.span-2-col {
+            grid-column: span 2;
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        .project-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted-color);
+            margin-bottom: 1rem;
+        }
+        .btn-view-project {
+            padding: 8px 16px;
+            background: var(--primary-color);
+            color: #111;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* --- Experience & Certifications (Timeline) --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--border-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        .timeline-dot {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--secondary-color);
+            top: 24px;
+            right: -8px;
+            border-radius: 50%;
+            z-index: 1;
+            border: 3px solid var(--bg-color);
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -8px;
+        }
+        .timeline-content {
+            padding: 20px 30px;
+            background: var(--surface-color);
+            border-radius: 8px;
+            position: relative;
+        }
+        .timeline-content h3 {
+            color: var(--primary-color);
+        }
+        .timeline-date {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+        .cert-list {
+            margin-top: 10px;
+        }
+        .cert-list li {
+            margin-bottom: 5px;
+        }
+        .cert-list li a i {
+            margin-left: 5px;
+            font-size: 0.8em;
+        }
+
+        /* --- Blog Section --- */
+        .blog-section .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .blog-card {
+            background: var(--surface-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .blog-card h4 {
+            padding: 15px 20px 5px;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+        .blog-card p {
+            padding: 0 20px 15px;
+            flex-grow: 1;
+        }
+        .read-more {
+            display: block;
+            padding: 15px 20px;
+            font-weight: 600;
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+        }
+        .read-more i {
+            transition: transform 0.3s;
+        }
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        #ai-blog-ideas {
+            background: rgba(30, 30, 30, 0.5);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 8px;
+            display: none; /* Hidden by default */
+        }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            display: flex;
+            gap: 3rem;
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: 10px;
+        }
+
+        .contact-info {
+            flex-basis: 40%;
+        }
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .contact-info ul li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        .contact-info ul li i {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-social-links {
+            margin-top: 2rem;
+        }
+        .contact-social-links a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .contact-form {
+            flex-basis: 60%;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface-color);
+            color: var(--text-muted-color);
+            font-size: 0.9rem;
+        }
+
+        /* --- Project Modals --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s;
+        }
+
+        .modal-content {
+            background-color: var(--surface-color);
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 900px;
+            position: relative;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover, .close-button:focus {
+            color: #fff;
+        }
+
+        .modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+        .modal-body {
+            display: flex;
+            gap: 2rem;
+        }
+        .modal-images {
+            flex-basis: 45%;
+        }
+        .modal-images img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .modal-images .placeholder-text {
+            text-align: center;
+            padding: 2rem;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            color: var(--text-muted-color);
+        }
+        .modal-description {
+            flex-basis: 55%;
+        }
+        .modal-description h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+        .modal-description h3:first-child {
+            margin-top: 0;
+        }
+        .btn-github {
+            margin-top: 1rem;
+            display: inline-flex;
+            padding: 10px 20px;
+            background: #333;
+            color: #fff;
+            border-radius: 5px;
+        }
+        .btn-github:hover {
+            background: #444;
+            color: #fff;
+        }
+        
+        .ai-feature-box {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .ai-description-output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 5px;
+            font-size: 0.95rem;
+            min-height: 50px;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-color);
+            width: 25px;
+            height: 25px;
+            animation: spin 1s linear infinite;
+            display: none; /* Hidden by default */
+            margin: 1rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* --- AI Chatbot --- */
+        #chatbot-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 170, 255, 0.3);
+            z-index: 999;
+            transition: transform 0.3s ease;
+        }
+        #chatbot-fab:hover {
+            transform: scale(1.1);
+        }
+
+        #chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 370px;
+            max-width: 90vw;
+            height: 500px;
+            max-height: 70vh;
+            background: var(--surface-color);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 998;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+            border: 1px solid var(--border-color);
+        }
+        #chatbot-window.open {
+            transform: scale(1);
+        }
+
+        .chatbot-header {
+            padding: 15px;
+            background: var(--bg-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .chatbot-header span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #close-chatbot {
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-muted-color);
+        }
+
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .chat-message {
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+        .user-message {
+            background: var(--primary-color);
+            color: #111;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        .bot-message {
+            background: #333;
+            color: var(--text-color);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        .bot-typing {
+            align-self: flex-start;
+        }
+        .bot-typing span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #777;
+            animation: typing-blink 1.4s infinite both;
+        }
+        .bot-typing span:nth-child(2) { animation-delay: 0.2s; }
+        .bot-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing-blink {
+            0% { opacity: 0.2; }
+            20% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+
+        .chatbot-input-form {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+        #chatbot-input {
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            padding: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+        #chatbot-input:focus {
+            outline: none;
+        }
+        #chatbot-send {
+            border: none;
+            background: transparent;
+            color: var(--primary-color);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+
+        /* --- Responsive Design --- */
+        @media(max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--surface-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+            .nav-menu.active {
+                left: 0;
+            }
+            .nav-item {
+                margin: 1.5rem 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 120px;
+            }
+            .hero-content {
+                align-items: center;
+            }
+            .hero-buttons, .social-links {
+                justify-content: center;
+            }
+
+            .bento-grid, #skills .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .bento-item.span-2, .bento-item.span-3, #skills .bento-item.span-2-col {
+                grid-column: span 1;
+            }
+
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            .timeline-dot {
+                left: 23px;
+            }
+            .modal-body {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content h3 { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .contact-container { padding: 2rem 1.5rem; }
+            #chatbot-window {
+                bottom: 0;
+                right: 0;
+                width: 100%;
+                height: 100%;
+                max-height: 100%;
+                border-radius: 0;
+            }
+            #chatbot-fab {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background Container -->
+    <div id="particles-js"></div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#home" class="nav-logo">Himanshu</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1 data-aos="fade-down">Himanshu Kumar Pal</h1>
+                <h3 data-aos="fade-down" data-aos-delay="200">Electrical and Electronics Engineer</h3>
+                <p class="tagline" data-aos="fade-down" data-aos-delay="400">
+                    Passionate about <span class="typing-text"></span><span class="cursor">&nbsp;</span>
+                </p>
+                <p class="intro" data-aos="fade-up" data-aos-delay="600">
+                    A dedicated and innovative Electrical and Electronics Engineering student from Centurian University of Technology and Management (2022-26). My focus lies in the operation and maintenance of electrical grid systems and transformer manufacturing, with a strong foundation in power systems, control systems, and embedded IoT solutions.
+                </p>
+                <div class="hero-buttons" data-aos="fade-up" data-aos-delay="800">
+                    <a href="https://i.postimg.cc/P54p8C8F/Sensonic-Resume.png" class="btn btn-primary" download>View Resume <i class="fas fa-download"></i></a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+                <div class="social-links" data-aos="fade-up" data-aos-delay="1000">
+                    <a href="https://github.com/Himanshu0372" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/himanshu0372" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/Himanshu0372" target="_blank" aria-label="X (Twitter)"><i class="fab fa-xing"></i></a>
+                    <a href="https://youtube.com/@SimuLabInsights" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://instagram.com/calm_soul_0372" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left" data-aos-delay="500">
+                <img src="https://i.postimg.cc/ZKQgMpkh/Profile.jpg" alt="Himanshu Kumar Pal">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2 class="section-title" data-aos="fade-up">About Me</h2>
+            <div class="bento-grid">
+                <div class="bento-item education-card span-2" data-aos="fade-right">
+                    <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                    <p><strong>Bachelor of Technology (B.Tech)</strong> - Electrical & Electronics Engineering</p>
+                    <p>Centurian University of Technology and Management</p>
+                    <p><em>2022 - 2026</em></p>
+                    <p>NAAC A+</p>
+                    <hr style="margin: 1rem 0; border-color: var(--border-color);">
+                    <h4>Key Achievements:</h4>
+                    <ul>
+                        <li><i class="fas fa-star"></i> MATLAB Club Coordinator</li>
+                        <li><i class="fas fa-id-badge"></i> IEEE Member (2023-2024)</li>
+                        <li><i class="fas fa-trophy"></i> 3rd Position in Hackathon (High Speed EV Battery Charging)</li>
+                    </ul>
+                </div>
+                <div class="bento-item interests-card" data-aos="fade-left">
+                    <h3><i class="fas fa-heart"></i> Hobbies & Interests</h3>
+                    <div class="hobby-pills">
+                        <span>Football</span>
+                        <span>Badminton</span>
+                        <span>Volleyball</span>
+                        <span>Nature Photography</span>
+                        <span>Technology</span>
+                        <span>Electric Vehicles</span>
+                        <span>Power Converters</span>
+                        <span>Electrical Machine</span>
+                        <span>Microcontrollers</span>
+                        <span>Renewable Energy</span>
+                    </div>
+                </div>
+                 <div class="bento-item interests-card span-3" data-aos="fade-up">
+                    <h3><i class="fas fa-users"></i> Soft Skills</h3>
+                    <div class="hobby-pills">
+                        <span>Teamwork & Collaboration</span>
+                        <span>Problem Solving</span>
+                        <span>Leadership</span>
+                        <span>Communication</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
+            <div class="bento-grid">
+                <div class="bento-item span-2-col" data-aos="fade-up">
+                    <i class="fas fa-code"></i>
+                    <h4>Programming & Languages</h4>
+                    <p class="text-muted">HTML, CSS, JS, Python, C/C++, LaTeX</p>
+                </div>
+                <div class="bento-item span-2-col" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-tools"></i>
+                    <h4>Tools & Software</h4>
+                    <p class="text-muted">MATLAB, Simulink, Proteus, Arduino IDE, VS Code</p>
+                </div>
+                <div class="bento-item" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-cogs"></i>
+                    <h4>Power Systems</h4>
+                </div>
+                 <div class="bento-item" data-aos="fade-up" data-aos-delay="250">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Power Electronics</h4>
+                </div>
+                <div class="bento-item" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-robot"></i>
+                    <h4>Control Systems</h4>
+                </div>
+                <div class="bento-item" data-aos="fade-up" data-aos-delay="350">
+                    <i class="fas fa-brain"></i>
+                    <h4>Machine Learning</h4>
+                </div>
+                 <div class="bento-item span-2-col" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-microchip"></i>
+                    <h4>Hardware & Microcontrollers</h4>
+                     <p class="text-muted">Arduino, ESP8266, LAUNCHXL-F280049C</p>
+                </div>
+                <div class="bento-item span-2-col" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-industry"></i>
+                    <h4>Domain Knowledge</h4>
+                    <p class="text-muted">Grid Systems, Transformer Manufacturing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section">
+            <h2 class="section-title" data-aos="fade-up">My Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card" data-aos="fade-up" data-project-id="project1">
+                    <img src="https://i.postimg.cc/8CM2ztmg/image.png" alt="EV Charging Project">
+                    <div class="project-info">
+                        <h4>High Speed EV Battery Charging</h4>
+                        <p>Technology: MATLAB, Simulink</p>
+                        <button class="btn-view-project">View Details</button>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100" data-project-id="project2">
+                    <img src="https://i.postimg.cc/HLzKJ1HC/Screenshot-2025-08-10-203929.png" alt="Smart Farming Project">
+                    <div class="project-info">
+                        <h4>Smart Farming System</h4>
+                        <p>Technology: Arduino, IoT, HTML/CSS/JS</p>
+                        <button class="btn-view-project">View Details</button>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200" data-project-id="project3">
+                     <img src="https://i.postimg.cc/J0MD26Pr/image.png" alt="DC Motor Speed Control">
+                    <div class="project-info">
+                        <h4>Speed Control of DC Motor</h4>
+                        <p>Technology: MATLAB, Simulink</p>
+                        <button class="btn-view-project">View Details</button>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="300" data-project-id="project4">
+                    <img src="https://i.postimg.cc/L4LGkycq/image.png" alt="Closed Loop Boost Converter">
+                    <div class="project-info">
+                        <h4>Closed Loop Boost Converter (DC-DC)</h4>
+                        <p>Technology: MATLAB, Simulink</p>
+                        <button class="btn-view-project">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Certifications -->
+        <section id="experience" class="experience-section">
+            <h2 class="section-title" data-aos="fade-up">Experience & Certifications</h2>
+            <div class="timeline">
+                <!-- Experience Item -->
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Industrial Training - Kia Motor Limited</h3>
+                        <span class="timeline-date">1 Month</span>
+                        <p><strong>Focus: Design and Study of Electric Vehicles.</strong> Gained hands-on insights into the modelling, design, and system integration of various electric vehicle components and subsystems.</p>
+                    </div>
+                </div>
+                 <!-- Certifications Item -->
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Certifications & Achievements</h3>
+                        <ul class="cert-list">
+                            <li><a href="https://i.postimg.cc/s2zJrcnL/Matlab-Onramp-Certificate.png" target="_blank">MATLAB Onramp - Mathworks <i class="fas fa-external-link-alt"></i></a></li>
+                            <li><a href="https://i.postimg.cc/wjXh0N6Q/Simulink-Onramp-Certificate.png" target="_blank">Simulink Onramp - Mathworks <i class="fas fa-external-link-alt"></i></a></li>
+                            <li><a href="https://i.postimg.cc/JhTK5Xqd/Power-Electronics-Simulink-Onramp.png" target="_blank">Power Electronics Simulink Onramp - Mathworks <i class="fas fa-external-link-alt"></i></a></li>
+                            <li><a href="https://i.postimg.cc/7YM3N7PM/Microsoft-Azure-AI-Fundamentals-Certificate.png" target="_blank">Microsoft Azure AI Fundamentals <i class="fas fa-external-link-alt"></i></a></li>
+                            <li><a href="https://i.postimg.cc/HxwnCwh6/Certificate-of-Membership.png" target="_blank">Certificate of Membership - IEEE <i class="fas fa-external-link-alt"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section Placeholder -->
+        <section id="blog" class="blog-section">
+             <div class="section-header">
+                <h2 class="section-title" data-aos="fade-up">From My Blog</h2>
+                <button id="generate-blog-ideas" class="btn btn-secondary" data-aos="fade-up" data-aos-delay="100">✨ Generate Blog Ideas with AI</button>
+            </div>
+            <div id="blog-loader" class="loader"></div>
+            <div id="ai-blog-ideas"></div>
+            <div class="blog-grid">
+                <div class="blog-card" data-aos="fade-up">
+                    <img src="https://i.postimg.cc/0j7dZ1zJ/blog1.jpg" alt="Blog Post 1">
+                    <h4>The Future of V2G Technology</h4>
+                    <p>Exploring how Vehicle-to-Grid (V2G) technology can revolutionize our energy infrastructure...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                 <div class="blog-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://i.postimg.cc/tTxp9gJq/blog2.jpg" alt="Blog Post 2">
+                    <h4>A Beginner's Guide to Simulink for Power Electronics</h4>
+                    <p>A step-by-step tutorial on building your first buck converter simulation in Simulink...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                 <div class="blog-card" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://i.postimg.cc/NMMD7GzV/blog3.jpg" alt="Blog Post 3">
+                    <h4>Why the LAUNCHXL-F280049C is a Game-Changer</h4>
+                    <p>A deep dive into the features of this powerful microcontroller for real-time control applications...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3>Contact Information</h3>
+                    <p>I'm currently looking for internship opportunities and collaborations. Feel free to reach out!</p>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:himanshukumar0372@gmail.com">himanshukumar0372@gmail.com</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+919031416638">+91-9031416638</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bihar, India</li>
+                    </ul>
+                    <div class="contact-social-links">
+                        <a href="https://github.com/Himanshu0372" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/himanshu0372" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://twitter.com/Himanshu0372" target="_blank" aria-label="X (Twitter)"><i class="fab fa-xing"></i></a>
+                    </div>
+                </div>
+                <form action="https://formspree.io/f/xjkojejk" method="POST" class="contact-form" data-aos="fade-left">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                     <div class="form-group">
+                        <input type="text" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Himanshu Kumar Pal. All rights reserved.</p>
+    </footer>
+
+
+    <!-- Project Modals (Hidden by Default) -->
+    <div id="project1" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>High Speed EV Battery Charging</h2>
+            <div class="modal-body">
+                <div class="modal-images">
+                    <img src="https://i.postimg.cc/GmL4yFPW/image.png" alt="Project Image 1">
+                    <img src="https://i.postimg.cc/fLcsCFDB/image.png" alt="Project Image 2">
+                    <img src="https://i.postimg.cc/x1dSfvc6/image.png" alt="Project Image 3">
+                    <img src="https://i.postimg.cc/VLRydnk0/image.png" alt="Project Image 4">
+                    <img src="https://i.postimg.cc/pTq8ms41/image.png" alt="Project Image 5">
+                    <img src="https://i.postimg.cc/9Mg7ktRs/image.png" alt="Project Image 6">
+                    <img src="https://i.postimg.cc/N0GRQhPr/image.png" alt="Project Image 7">
+                    <p class="placeholder-text">[Add more project images or screenshots here]</p>
+                </div>
+                <div class="modal-description">
+                    <h3>Description</h3>
+                    <p class="original-description">This project presents the design and simulation of a high-speed electric vehicle (EV) battery charging system using a PWM rectifier with Direct Power Control (DPC). Unlike conventional charging setups that rely on a diode bridge rectifier followed by a DC-DC converter, the proposed approach eliminates the second stage entirely. This reduction in hardware not only lowers implementation costs but also minimizes system losses. The PWM rectifier enables efficient and fast battery charging while maintaining near-unity power factor and reducing total harmonic distortion, thereby improving the overall power quality supplied to the grid.</p>
+
+                    <p class="original-description">The system employs a Delay Compensated Multiple Switching Table (DPL) for DPC, which simplifies control and ensures rapid dynamic response. A virtual flux estimation technique is used to achieve precise control without requiring direct voltage sensing, enhancing system reliability. The bidirectional nature of the converter allows seamless operation in both charging mode (grid-connected) and discharging mode (standalone), enabling it to supply sensitive DC loads when the grid is unavailable.</p>
+
+                    <p class="original-description">A dynamic power management algorithm controls the charging current based on the battery’s state of charge (SOC). When SOC is below 30%, the battery charges rapidly at 8 A. For SOC above 30%, the current is reduced to 7 A for normal charging, and once SOC reaches 90%, the system switches to a constant voltage mode with 1 A to prevent overcharging. In grid-off conditions, the battery discharges according to a PI controller’s output to maintain load power. The simulated results show stable DC output voltage, smooth transitions between modes, and improved charging efficiency, validating the proposed system’s suitability for EV fast charging, renewable energy integration, and uninterruptible power supply applications.</p>
+                    <h3 class="tech-used">Technologies Used</h3>
+                    <p>MATLAB, Simulink, Power Systems Toolbox, Control Systems Toolbox.</p>
+                    <a href="#" class="btn btn-github" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                    <div class="ai-feature-box">
+                        <button class="btn btn-secondary generate-ai-desc">✨ Generate Detailed Description with AI</button>
+                        <div class="loader"></div>
+                        <div class="ai-description-output"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="project2" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Smart Farming System</h2>
+             <div class="modal-body">
+                <div class="modal-images">
+                    <img src="https://i.postimg.cc/k47tXy8L/smart-farming.jpg" alt="Project Image 1">
+                     <p class="placeholder-text">[Add more project images or screenshots here]</p>
+                </div>
+                <div class="modal-description">
+                    <h3>Description</h3>
+                    <p class="original-description">The Smart Farming System is an IoT-based precision agriculture solution designed to monitor and optimize farming operations in real time. This project integrates multiple sensors with a NodeMCU (ESP8266) microcontroller to collect key environmental and soil parameters, including temperature, humidity, soil moisture, light intensity, and rainfall status. The collected data is transmitted to a custom-built website, where it is displayed live along with interactive graphs for historical trend analysis. </p>
+                    <p class="original-description">The system features automated irrigation control using a relay module and a water pump, which can be triggered based on soil moisture readings or manually controlled via the web dashboard. A DHT11 sensor is used for measuring temperature and humidity, a soil moisture sensor monitors water levels in the soil, a rain sensor detects rainfall, and a light sensor measures light intensity in lux. These sensors work together to provide a complete overview of the farm’s environmental conditions.</p>
+                    <p class="original-description">A key highlight of the project is the AI-powered Crop & Watering Advisor, which analyzes real-time sensor data to provide intelligent suggestions for optimal crop selection and irrigation scheduling. This feature empowers farmers to make data-driven decisions, improving efficiency, conserving resources, and boosting crop yield.</p>
+                    <p class="original-description">The responsive web interface allows users to monitor conditions and control the system remotely from any device. By combining IoT hardware, real-time analytics, and AI-driven recommendations, the Smart Farming System demonstrates a practical, scalable, and sustainable approach to modern agriculture.</p>
+
+                    <h3 class="tech-used">Technologies Used</h3>
+                    <p>Arduino IDE, C++, HTML, CSS, JavaScript, NodeMCU, DHT11 (Temperature and Humidity Sensor), Rain Sensor, Soil Moisture Sensor, Relay Module, Water Pump.</p>
+                    <a href="#" class="btn btn-github" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                    <div class="ai-feature-box">
+                        <button class="btn btn-secondary generate-ai-desc">✨ Generate Detailed Description with AI</button>
+                        <div class="loader"></div>
+                        <div class="ai-description-output"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="project3" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Speed Control of DC Motor</h2>
+             <div class="modal-body">
+                <div class="modal-images">
+                    <img src="https://i.postimg.cc/J0b4r3R5/dc-motor.jpg" alt="Project Image 1">
+                     <p class="placeholder-text">[Add more project images or screenshots here]</p>
+                </div>
+                <div class="modal-description">
+                    <h3>Description</h3>
+                    <p class="original-description">This simulation project in MATLAB/Simulink demonstrates various techniques for controlling the speed of a DC motor. It includes models for armature voltage control and field flux control. A PID controller is designed and tuned to achieve desired speed responses with minimal overshoot and steady-state error, showcasing fundamental concepts of control system engineering.</p>
+                    <h3 class="tech-used">Technologies Used</h3>
+                    <p>MATLAB, Simulink, Control Systems Toolbox.</p>
+                    <a href="#" class="btn btn-github" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                    <div class="ai-feature-box">
+                        <button class="btn btn-secondary generate-ai-desc">✨ Generate Detailed Description with AI</button>
+                        <div class="loader"></div>
+                        <div class="ai-description-output"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="project4" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Closed Loop Boost Converter</h2>
+             <div class="modal-body">
+                <div class="modal-images">
+                    <img src="https://i.postimg.cc/D0xQ71Jg/induction-motor.jpg" alt="Project Image 1">
+                     <p class="placeholder-text">[Add more project images or screenshots here]</p>
+                </div>
+                <div class="modal-description">
+                    <h3>Description</h3>
+                    <p class="original-description">A Simulink-based project focused on implementing V/f (Voltage/Frequency) control for a three-phase induction motor. This is a common and effective method for speed control in industrial applications. The model simulates the inverter and motor dynamics, allowing for analysis of torque-speed characteristics at different operating frequencies.</p>
+                    <h3 class="tech-used">Technologies Used</h3>
+                    <p>MATLAB, Simulink, Power Electronics Toolbox.</p>
+                    <a href="#" class="btn btn-github" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                     <div class="ai-feature-box">
+                        <button class="btn btn-secondary generate-ai-desc">✨ Generate Detailed Description with AI</button>
+                        <div class="loader"></div>
+                        <div class="ai-description-output"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="chatbot-fab">
+        <i class="fas fa-comments"></i>
+    </div>
+    <div id="chatbot-window">
+        <div class="chatbot-header">
+            <span><i class="fas fa-robot"></i> AI Assistant</span>
+            <span id="close-chatbot">&times;</span>
+        </div>
+        <div class="chatbot-messages">
+            <div class="chat-message bot-message">
+                Hello! I'm Himanshu's AI assistant. How can I help you today?
+            </div>
+        </div>
+        <form class="chatbot-input-form">
+            <input type="text" id="chatbot-input" placeholder="Ask about projects, skills, etc." required>
+            <button type="submit" id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+        </form>
+    </div>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // --- Particles.js Background Animation ---
+            particlesJS("particles-js", {
+                "particles": { "number": { "value": 60, "density": { "enable": true, "value_area": 800 } }, "color": { "value": "#ffffff" }, "shape": { "type": "circle" }, "opacity": { "value": 0.5, "random": true }, "size": { "value": 3, "random": true }, "line_linked": { "enable": true, "distance": 150, "color": "#00aaff", "opacity": 0.2, "width": 1 }, "move": { "enable": true, "speed": 2, "direction": "none", "random": true, "straight": false, "out_mode": "out" } }, "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": false } } }, "retina_detect": true });
+
+            // --- AOS Initialization ---
+            AOS.init({ duration: 1000, once: true });
+
+            // --- Mobile Nav Toggle ---
+            const hamburger = document.querySelector(".hamburger");
+            const navMenu = document.querySelector(".nav-menu");
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("active");
+                navMenu.classList.toggle("active");
+            });
+            document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+                hamburger.classList.remove("active");
+                navMenu.classList.remove("active");
+            }));
+
+            // --- Sticky Header on Scroll ---
+            const header = document.querySelector(".header");
+            window.addEventListener("scroll", () => {
+                header.classList.toggle("scrolled", window.scrollY > 50);
+            });
+            
+            // --- Bento Item Glow Effect ---
+            const bentoItems = document.querySelectorAll('.bento-item');
+            bentoItems.forEach(item => {
+                item.addEventListener('mousemove', e => {
+                    const rect = item.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    item.style.setProperty('--mouse-x', `${x}px`);
+                    item.style.setProperty('--mouse-y', `${y}px`);
+                    
+                    const glow = item.querySelector('::before');
+                    if (glow) {
+                       glow.style.left = `${x}px`;
+                       glow.style.top = `${y}px`;
+                    }
+                });
+            });
+
+
+            // --- Typing Text Animation ---
+            const typingTextSpan = document.querySelector(".typing-text");
+            const textArray = ["building robust power systems.", "developing innovative IoT solutions.", "mastering control system design.", "exploring machine learning."];
+            const typingDelay = 100, erasingDelay = 50, newTextDelay = 2000;
+            let textArrayIndex = 0, charIndex = 0;
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typingTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex++);
+                    setTimeout(type, typingDelay);
+                } else {
+                    setTimeout(erase, newTextDelay);
+                }
+            }
+            function erase() {
+                if (charIndex > 0) {
+                    typingTextSpan.textContent = textArray[textArrayIndex].substring(0, --charIndex);
+                    setTimeout(erase, erasingDelay);
+                } else {
+                    textArrayIndex = (textArrayIndex + 1) % textArray.length;
+                    setTimeout(type, typingDelay + 1100);
+                }
+            }
+            if(textArray.length) setTimeout(type, newTextDelay + 250);
+
+            // --- Project Modals ---
+            const projectCards = document.querySelectorAll('.project-card');
+            const modals = document.querySelectorAll('.modal');
+            const closeButtons = document.querySelectorAll('.close-button');
+            const openModal = (modalId) => {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                }
+            };
+            const closeModal = (modal) => {
+                if (modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            };
+            projectCards.forEach(card => card.addEventListener('click', () => openModal(card.getAttribute('data-project-id'))));
+            closeButtons.forEach(button => button.addEventListener('click', () => closeModal(button.closest('.modal'))));
+            window.addEventListener('click', (event) => modals.forEach(modal => { if (event.target === modal) closeModal(modal); }));
+
+            // --- Gemini API Integration ---
+            
+            // This function securely calls the Netlify serverless function
+            async function callSecureGemini(prompt) {
+                try {
+                    const response = await fetch('/.netlify/functions/gemini', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ prompt: prompt })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Function call failed with status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+
+                    if (result.candidates && result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        // Format the response text for display
+                        return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+                    } else {
+                        // Handle cases where the API returns a valid response but no content
+                        return 'Sorry, the AI could not generate a response. Please try again.';
+                    }
+                } catch (error) {
+                    console.error('Netlify Function Error:', error);
+                    return 'An error occurred while contacting the AI. Please check the console.';
+                }
+            }
+
+            // --- AI Project Description Feature ---
+            document.querySelectorAll('.generate-ai-desc').forEach(button => {
+                button.addEventListener('click', async (e) => { // Make the function async
+                    const modalContent = e.target.closest('.modal-description');
+                    const projectTitle = modalContent.parentElement.parentElement.querySelector('h2').textContent;
+                    const originalDescription = modalContent.querySelector('.original-description').textContent;
+                    const techUsed = modalContent.querySelector('.tech-used + p').textContent;
+                    const loader = modalContent.querySelector('.loader');
+                    const outputElement = modalContent.querySelector('.ai-description-output');
+
+                    const prompt = `You are a professional technical writer for a portfolio. Based on the following project details, write a detailed, professional project description of about 3-4 sentences. Expand on the potential challenges, solutions, and outcomes. Make it sound impressive for a recruiter.
+                    - Project Title: "${projectTitle}"
+                    - Technologies Used: "${techUsed}"
+                    - Original Summary: "${originalDescription}"`;
+                    
+                    button.disabled = true;
+                    loader.style.display = 'block';
+                    outputElement.innerHTML = '';
+                    
+                    const responseHtml = await callSecureGemini(prompt); // Use the new secure function
+                    
+                    outputElement.innerHTML = responseHtml;
+                    loader.style.display = 'none';
+                    button.disabled = false;
+                });
+            });
+
+            // --- AI Blog Idea Generator Feature ---
+            const generateBlogBtn = document.getElementById('generate-blog-ideas');
+            const blogLoader = document.getElementById('blog-loader');
+            const blogOutput = document.getElementById('ai-blog-ideas');
+
+            generateBlogBtn.addEventListener('click', async () => { // Make the function async
+                const skills = Array.from(document.querySelectorAll('#skills .bento-item p')).map(p => p.textContent).join(', ');
+                const prompt = `You are a content strategist for a leading engineering blog. Generate 3 creative and engaging blog post titles for an Electrical and Electronics Engineering student with skills in: ${skills}. The titles should be relevant to current industry trends. For each title, provide a brief one-sentence description. Format the response with the title in bold.`;
+                
+                blogOutput.style.display = 'block';
+                generateBlogBtn.disabled = true;
+                blogLoader.style.display = 'block';
+
+                const responseHtml = await callSecureGemini(prompt); // Use the new secure function
+
+                blogOutput.innerHTML = responseHtml;
+                blogLoader.style.display = 'none';
+                generateBlogBtn.disabled = false;
+            });
+
+            // --- AI Chatbot Feature ---
+            const chatbotFab = document.getElementById('chatbot-fab');
+            const chatbotWindow = document.getElementById('chatbot-window');
+            const closeChatbotBtn = document.getElementById('close-chatbot');
+            const chatMessages = document.querySelector('.chatbot-messages');
+            const chatForm = document.querySelector('.chatbot-input-form');
+            const chatInput = document.getElementById('chatbot-input');
+            let portfolioContext = '';
+
+            function getPortfolioContext() {
+                if (portfolioContext) return portfolioContext;
+
+                let context = `Name: Himanshu Kumar Pal, Professional Title: Electrical and Electronics Engineering.\n`;
+                context += `Introduction: ${document.querySelector('.intro').textContent.trim()}\n`;
+                context += `Education: ${document.querySelector('.education-card').innerText.replace(/\n/g, ' ')}\n`;
+                context += `Interests and Hobbies: ${Array.from(document.querySelectorAll('.interests-card .hobby-pills span')).map(el => el.textContent).join(', ')}\n`;
+                
+                context += "Technical Skills:\n";
+                document.querySelectorAll('#skills .bento-item').forEach(cat => {
+                    context += `- ${cat.querySelector('h4').innerText.trim()}: ${cat.querySelector('p')?.textContent.trim() || ''}\n`;
+                });
+
+                context += "Projects:\n";
+                document.querySelectorAll('.project-card').forEach(card => {
+                    const title = card.querySelector('h4').textContent;
+                    const tech = card.querySelector('p').textContent;
+                    const modalId = card.dataset.projectId;
+                    const description = document.querySelector(`#${modalId} .original-description`).textContent.trim();
+                    context += `- Project: ${title} (${tech}). Description: ${description}\n`;
+                });
+
+                context += "Experience and Certifications:\n";
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    context += `- ${item.querySelector('.timeline-content').innerText.replace(/\n/g, ' ')}\n`;
+                });
+                
+                context += `Contact: Email at himanshukumar0372@gmail.com, Phone +91-9031416638. Located in Bihar, India. Social links are available on the page.\n`;
+                
+                portfolioContext = context;
+                return portfolioContext;
+            }
+            
+            function addMessageToChat(sender, message) {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('chat-message', `${sender}-message`);
+                messageElement.innerHTML = message;
+                chatMessages.appendChild(messageElement);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function showTypingIndicator() {
+                const typingElement = document.createElement('div');
+                typingElement.classList.add('chat-message', 'bot-message', 'bot-typing');
+                typingElement.innerHTML = `<span></span><span></span><span></span>`;
+                chatMessages.appendChild(typingElement);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function removeTypingIndicator() {
+                const typingElement = chatMessages.querySelector('.bot-typing');
+                if (typingElement) {
+                    typingElement.remove();
+                }
+            }
+            
+            chatbotFab.addEventListener('click', () => {
+                chatbotWindow.classList.toggle('open');
+            });
+
+            closeChatbotBtn.addEventListener('click', () => {
+                chatbotWindow.classList.remove('open');
+            });
+
+            chatForm.addEventListener('submit', async (e) => { // Make the function async
+                e.preventDefault();
+                const userInput = chatInput.value.trim();
+                if (!userInput) return;
+
+                addMessageToChat('user', userInput);
+                chatInput.value = '';
+                showTypingIndicator();
+
+                const context = getPortfolioContext();
+                const prompt = `You are a friendly and professional chatbot assistant for Himanshu Kumar Pal's portfolio website. Your goal is to answer questions from visitors based ONLY on the information provided below. Do not make up information. If the answer is not in the context, politely say that you don't have that information or that Himanshu can be contacted for more details. Keep your answers concise and helpful.
+
+--- CONTEXT ---
+${context}
+--- END CONTEXT ---
+
+Now, please answer the following question from a visitor:
+Question: "${userInput}"`;
+
+                const responseHtml = await callSecureGemini(prompt); // Use the new secure function
+                removeTypingIndicator();
+                addMessageToChat('bot', responseHtml);
+            });
+        });
+    </script>
+</body>
+</html>
